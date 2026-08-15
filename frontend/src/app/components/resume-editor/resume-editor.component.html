@@ -1,0 +1,89 @@
+<div class="container page">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="page-header">
+      <input class="title-input" formControlName="title" placeholder="Resume title" />
+      <button type="submit" class="btn btn-primary" [disabled]="saving">
+        {{ saving ? 'Saving…' : 'Save Resume' }}
+      </button>
+    </div>
+
+    <div class="error-text" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="success-text" *ngIf="successMessage">{{ successMessage }}</div>
+
+    <div class="card section">
+      <h2>Personal Details</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Full Name</label>
+          <input formControlName="fullName" placeholder="Jane Doe" />
+        </div>
+        <div class="field">
+          <label>Job Title</label>
+          <input formControlName="jobTitle" placeholder="Frontend Developer" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input formControlName="email" placeholder="jane@example.com" />
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input formControlName="phone" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Summary</label>
+        <textarea formControlName="summary" rows="3" placeholder="A short professional summary…"></textarea>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <button type="button" class="btn btn-outline" (click)="addExperience()">+ Add</button>
+      </div>
+      <div formArrayName="experience">
+        <div class="entry" *ngFor="let exp of experience.controls; let i = index" [formGroupName]="i">
+          <div class="grid-2">
+            <input formControlName="company" placeholder="Company" />
+            <input formControlName="role" placeholder="Role" />
+            <input formControlName="startDate" placeholder="Start (e.g. Jan 2023)" />
+            <input formControlName="endDate" placeholder="End (e.g. Present)" />
+          </div>
+          <textarea formControlName="description" rows="2" placeholder="What did you work on?"></textarea>
+          <button type="button" class="btn remove-btn" (click)="removeExperience(i)">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="section-header">
+        <h2>Education</h2>
+        <button type="button" class="btn btn-outline" (click)="addEducation()">+ Add</button>
+      </div>
+      <div formArrayName="education">
+        <div class="entry" *ngFor="let edu of education.controls; let i = index" [formGroupName]="i">
+          <div class="grid-2">
+            <input formControlName="school" placeholder="School / University" />
+            <input formControlName="degree" placeholder="Degree" />
+            <input formControlName="year" placeholder="Year" />
+          </div>
+          <button type="button" class="btn remove-btn" (click)="removeEducation(i)">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>Skills</h2>
+      <div class="skills-input">
+        <input #skillInput placeholder="Type a skill and press Add" (keyup.enter)="addSkill(skillInput)" />
+        <button type="button" class="btn btn-outline" (click)="addSkill(skillInput)">Add</button>
+      </div>
+      <div class="skill-chips">
+        <span class="chip" *ngFor="let skill of skills.controls; let i = index">
+          {{ skill.value }}
+          <button type="button" (click)="removeSkill(i)">×</button>
+        </span>
+      </div>
+    </div>
+  </form>
+</div>

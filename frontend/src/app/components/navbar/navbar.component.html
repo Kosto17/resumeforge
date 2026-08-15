@@ -1,0 +1,11 @@
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/dashboard" class="brand">ResumeForge</a>
+    <div class="links" *ngIf="authService.isLoggedIn()">
+      <a routerLink="/dashboard">My Resumes</a>
+      <a routerLink="/templates">Templates</a>
+      <span class="user">{{ authService.currentUser()?.name }}</span>
+      <button class="btn btn-outline" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,23 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 60px);
+}
+.auth-card {
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+}
+.auth-card h2 { margin: 0 0 4px; }
+.subtitle { color: #6b7280; margin: 0 0 20px; font-size: 14px; }
+label { font-size: 13px; font-weight: 600; margin-bottom: 6px; margin-top: 12px; }
+input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button { margin-top: 20px; }
+.switch { text-align: center; font-size: 13px; margin-top: 16px; color: #6b7280; }
+.switch a { color: #4f46e5; font-weight: 600; }

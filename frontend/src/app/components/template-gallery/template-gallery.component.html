@@ -1,0 +1,16 @@
+<div class="container page">
+  <div class="page-header">
+    <h1>Choose a Template</h1>
+    <button class="btn btn-outline" (click)="startFromScratch()">Start from scratch</button>
+  </div>
+
+  <div *ngIf="loading">Loading templates…</div>
+
+  <div class="template-grid" *ngIf="!loading">
+    <div class="card template-card" *ngFor="let template of templates" (click)="selectTemplate(template.id)">
+      <div class="preview-placeholder">{{ template.name.charAt(0) }}</div>
+      <h3>{{ template.name }}</h3>
+      <p>{{ template.description }}</p>
+    </div>
+  </div>
+</div>

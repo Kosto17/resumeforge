@@ -1,0 +1,26 @@
+<div class="auth-wrapper">
+  <form class="card auth-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2>Welcome back</h2>
+    <p class="subtitle">Log in to manage your resumes</p>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="you@example.com" />
+    <div class="error-text" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+      Enter a valid email address.
+    </div>
+
+    <label>Password</label>
+    <input type="password" formControlName="password" placeholder="••••••••" />
+    <div class="error-text" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+      Password must be at least 6 characters.
+    </div>
+
+    <div class="error-text" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading">
+      {{ loading ? 'Logging in…' : 'Log In' }}
+    </button>
+
+    <p class="switch">Don't have an account? <a routerLink="/register">Sign up</a></p>
+  </form>
+</div>
