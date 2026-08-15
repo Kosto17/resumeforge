@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://your-deployed-backend-url.com/api'
+  apiUrl: 'https://resumeforge-production-e889.up.railway.app/api'
 };
