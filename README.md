@@ -4,6 +4,14 @@ ResumeForge is a full-stack web application for creating, editing, and managing 
 
 **Stack:** Angular (standalone components) · Node.js + Express · MySQL · JWT
 
+
+🌐 Live Demo
+
+ResumeForge is live and deployed! Check it out here: https://glistening-victory-production-6ab5.up.railway.app
+
+Note: The live link currently opens reliably on mobile devices. If it doesn't load on desktop/laptop browsers, please try accessing it from your phone instead — this is a known issue currently being investigated.
+
+
 ## Project structure
 
 ```
